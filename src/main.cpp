@@ -1,27 +1,26 @@
 #include <iostream>
-
-
+#include "MathTrainer.h"
 #include "MultiNums.h"
 using namespace std;
 
 int main()
 {
-    MultiNums mt(15,MultiNums::Mode::Addition);
+    MultiNums mt(15, MathTrainer::Mode::Addition);
 
     switch (mt.getMode())
     {
-    case MultiNums::Mode::Addition:
+    case MathTrainer::Mode::Addition:
         cout << mt.getFirstNum() << "+" << mt.getSecondNum() << "=" << mt.getAnswer() << endl;
 
         break;
-    case MultiNums::Mode::Subtraction:
+    case MathTrainer::Mode::Subtraction:
         cout << mt.getFirstNum() << "-" << mt.getSecondNum() << "=" << mt.getAnswer() << endl;
 
         break;
-    case MultiNums::Mode::Multiplication:
+    case MathTrainer::Mode::Multiplication:
         cout << mt.getFirstNum() << "*" << mt.getSecondNum() << "=" << mt.getAnswer() << endl;
         break;
-    case MultiNums::Mode::Division:
+    case MathTrainer::Mode::Division:
         cout << mt.getFirstNum() << "/" << mt.getSecondNum() << "=" << mt.getAnswer() << endl;
 
         break;

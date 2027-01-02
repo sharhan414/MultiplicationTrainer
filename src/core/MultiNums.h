@@ -1,35 +1,34 @@
 #ifndef MULTI_NUMS_CPP
 #define MULTI_NUMS_CPP
 #include <cstdint>
+#include "MathTrainer.h"
+
 
 class MultiNums
 {
 public:
-	enum class Mode {
-		Addition,       // +
-		Subtraction,    // -
-		Multiplication, // *
-		Division        // /
-		// При необходимости можно добавить: Mixed (вперемешку)
-	};
 
-	 MultiNums(int32_t MaxVAl,Mode md);
+
+	 MultiNums(int32_t MaxVAl, MathTrainer::Mode md);
 	~MultiNums();
 
 
 	int32_t getFirstNum();
 	int32_t getSecondNum();
 	int32_t getAnswer();
-	Mode getMode();
+	MathTrainer::Mode getMode();
 
 
 private:
-	void calcAnswer();
+	void CalcAnswer();
+
+
+	void GenerateRandNums(int32_t MaxVal);
 
 
 private:
 	int32_t m_FirstNum, m_SecondNum,m_Answer;
-	Mode m_Mode = Mode::Addition;
+	MathTrainer::Mode m_Mode ;
 
 
 

@@ -1,31 +1,12 @@
 #include "MultiNums.h"
+#include "RandomNums.h"
 #include <random>
 
-MultiNums::MultiNums(int32_t MaxVAl, MultiNums::Mode md):m_Mode(md)
+MultiNums::MultiNums(int32_t MaxVal, MathTrainer::Mode md):m_Mode(md)
 {
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<int> dist(1, MaxVAl);
-
-    if (m_Mode == Mode::Division) // условие для деления без остатка
-    {
-        while (true)
-        {
-            m_FirstNum = dist(gen);
-            m_SecondNum = dist(gen);
-            if (m_FirstNum % m_SecondNum == 0 and m_FirstNum != m_SecondNum and m_SecondNum != 1)
-            {
-                break;
-            }
-        }
-    }
-    else
-    {
-        m_FirstNum = dist(gen);
-        m_SecondNum = dist(gen);
-    }
+    GenerateRandNums(MaxVal);
   
-    calcAnswer();
+    CalcAnswer();
 }
 
 MultiNums::~MultiNums()
@@ -47,32 +28,83 @@ int32_t MultiNums::getAnswer()
     return m_Answer;
 }
 
-MultiNums::Mode MultiNums::getMode()
+MathTrainer::Mode MultiNums::getMode()
 {
     return m_Mode;
 }
 
-void MultiNums::calcAnswer()
+void MultiNums::CalcAnswer()
 {
     switch (m_Mode)
     {
-    case Mode::Addition:
+    case MathTrainer::Mode::Addition:
 
         m_Answer = m_FirstNum + m_SecondNum;
 
         break;
-    case Mode::Subtraction:
+    case MathTrainer::Mode::Subtraction:
         m_Answer = m_FirstNum - m_SecondNum;
 
         break;
-    case Mode::Multiplication:
+    case MathTrainer::Mode::Multiplication:
         m_Answer = m_FirstNum * m_SecondNum;
 
         break;
-    case Mode::Division:
+    case MathTrainer::Mode::Division:
         m_Answer = m_FirstNum / m_SecondNum;
 
         break;
     }
 
+}
+
+void MultiNums::GenerateRandNums(int32_t MaxVal)
+{
+    switch (m_Mode)
+    {
+        case MathTrainer::Mode::MixAddSubtr:
+        {
+            int32_t mode = RandomNums::Instance().Int(1, 2);       
+            m_Mode = (mode == 1) ? MathTrainer::Mode::Addition : MathTrainer::Mode::Subtraction;
+            break;
+        }
+
+        case MathTrainer::Mode::MixMultipDiv:
+        {            
+            int32_t mode = RandomNums::Instance().Int(1, 2);
+            m_Mode = (mode == 1) ? MathTrainer::Mode::Multiplication: MathTrainer::Mode::Division;
+            break;
+        }
+
+        case MathTrainer::Mode::MixedAll:
+        {  
+            int32_t mode = RandomNums::Instance().Int(1 , 4);
+            switch (mode)
+            {
+                case 1: m_Mode = MathTrainer::Mode::Addition;      break;
+                case 2: m_Mode = MathTrainer::Mode::Subtraction;   break;
+                case 3: m_Mode = MathTrainer::Mode::Multiplication; break;
+                case 4: m_Mode = MathTrainer::Mode::Division;      break;
+            }
+            break;
+        }
+    }
+
+    if (m_Mode == MathTrainer::Mode::Division) // условие для деления без остатка
+    {
+        while (true)
+        {
+            m_FirstNum =  RandomNums::Instance().Int(1, MaxVal);
+            m_SecondNum = RandomNums::Instance().Int(1, MaxVal);
+            if (m_FirstNum % m_SecondNum == 0 and m_FirstNum != m_SecondNum and m_SecondNum != 1)
+            {
+                break;
+            }
+        }
+    }
+    else
+    {
+        m_FirstNum = RandomNums::Instance().Int(1, MaxVal);
+        m_SecondNum = RandomNums::Instance().Int(1, MaxVal);
+    }
 }
